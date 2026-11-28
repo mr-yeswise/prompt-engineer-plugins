@@ -1,0 +1,55 @@
+{
+  "spec_version": "1.0.0",
+  "request": {
+    "shape": "openai-chat-completions",
+    "endpoint": "{base_url}/chat/completions",
+    "method": "POST",
+    "auth_header": "Authorization: Bearer {api_key}",
+    "messages": [
+      { "role": "system", "content": "{mode.prompt_file}" },
+      { "role": "user", "content": "<text>{user_text}</text>" }
+    ],
+    "user_wrapper_optional": true,
+    "output_cleanup": [
+      { "op": "strip_regex", "pattern": "<think>[\\s\\S]*?</think>", "flags": "i" },
+      { "op": "strip_outer_fence", "pattern": "^```[a-zA-Z0-9_-]*\\r?\\n([\\s\\S]*?)\\r?\\n```$" },
+      { "op": "strip_text_tags" },
+      { "op": "trim" }
+    ]
+  },
+  "modes": [
+    { "name": "fix", "prompt_file": "grammar.md", "temperature": 0.1, "max_tokens": 4000 },
+    { "name": "enhance", "prompt_file": "enhance.md", "temperature": 0.25, "max_tokens": 4000 }
+  ],
+  "preserve_tokens": {
+    "at_reference": "@[A-Za-z0-9_.:/\\\\-]+",
+    "skill_reference": "\\$[A-Za-z0-9_-]+",
+    "url": "https?://[^\\s<>()]+",
+    "backtick_span": "`[^`\\r\\n]+`",
+    "slash_command": "(?<![\\w/])/[A-Za-z][A-Za-z0-9_-]*",
+    "hash_number": "#\\d+"
+  },
+  "drift_check": {
+    "enabled": true,
+    "apply_modes": ["fix", "enhance"],
+    "missing_ref_action": "warn",
+    "fix_similarity_threshold": 0.45,
+    "fix_below_threshold_action": "refuse"
+  },
+  "required_config": {
+    "base_url": {
+      "required": true,
+      "default": null,
+      "validation": "http or https; no embedded credentials; plain http only for loopback hosts"
+    },
+    "api_key": { "required": false, "required_unless": "base_url is loopback", "default": null },
+    "model": { "required": true, "default": null }
+  },
+  "recommended": {
+    "timeout_s": 30,
+    "retries": 1,
+    "retry_statuses": [408, 429, 500, 502, 503, 504],
+    "retry_backoff_s": "1.5 * (attempt + 1)",
+    "max_input_chars": 8000
+  }
+}

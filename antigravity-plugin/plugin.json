@@ -1,0 +1,11 @@
+{
+  "name": "prompt-enhancer",
+  "displayName": "Prompt Enhancer",
+  "version": "0.4.0",
+  "description": "One-shot prompt grammar fixer and enhancer on Antigravity via your configured OpenAI-compatible endpoint (bring your own endpoint and model; no defaults) through a Sidecar UI panel, PreInvocation hook, and on-demand skill.",
+  "suggestedPrompts": [
+    "Fix the grammar of my draft prompt using the configured enhancer endpoint",
+    "Enhance this prompt into a structured specification",
+    "Test the prompt-enhancer connection"
+  ]
+}

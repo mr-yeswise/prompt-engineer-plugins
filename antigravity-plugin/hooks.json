@@ -1,0 +1,12 @@
+{
+  "prompt-enhancer-grammar": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python scripts/pre_invocation_hook.py",
+        "timeout": 6
+      }
+    ]
+  }
+}

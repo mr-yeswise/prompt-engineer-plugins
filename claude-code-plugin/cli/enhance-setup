@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# Prompt enhancer setup from any POSIX shell (bash, zsh, Git Bash). See setup.mjs.
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON "$here/setup.mjs" "$@"

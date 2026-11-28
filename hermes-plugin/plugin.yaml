@@ -1,0 +1,31 @@
+manifest_version: 1
+name: prompt_enhancer
+version: 0.2.0
+description: "Two-mode multilingual prompt enhancement and grammar correction on the host LLM (public APIs only, no core patch). Prompts come from the pinned spec in spec/."
+kind: standalone
+provides_tools:
+  - prompt_enhance
+provides_hooks: []
+requires_env: []
+optional_env:
+  - name: PROMPT_ENHANCER_BASE_URL
+    description: "OpenAI-compatible base URL of your endpoint (http(s); plain http only for loopback). No default endpoint and no OPENAI_BASE_URL/GEMINI_BASE_URL fallback; falls back to auxiliary.prompt_enhancement.base_url in config.yaml."
+    prompt: "Prompt Enhancer API base URL"
+    password: false
+  - name: PROMPT_ENHANCER_API_KEY
+    description: "API key for your endpoint. Required for a non-loopback anonymous endpoint; omit it when naming a provider whose credentials Hermes already holds."
+    prompt: "Prompt Enhancer API key"
+    password: true
+  - name: PROMPT_ENHANCER_MODEL
+    description: "Model id to send; falls back to auxiliary.prompt_enhancement.model."
+    prompt: "Prompt Enhancer model"
+    password: false
+  - name: PROMPT_ENHANCER_PROVIDER
+    description: "Optional first-class provider id (e.g. groq). Without it a base_url is treated as a custom endpoint; falls back to auxiliary.prompt_enhancement.provider."
+    prompt: "Prompt Enhancer provider"
+    password: false
+  - name: PROMPT_ENHANCER_TIMEOUT
+    description: "Optional request timeout in seconds (2-60, default 30)."
+    prompt: "Prompt Enhancer timeout"
+    password: false
+python_dependencies: []

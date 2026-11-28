@@ -1,0 +1,4 @@
+# Pinned prompt spec copies must stay byte-identical (tools/spec_pin.py hashes them)
+prompts/** text eol=lf
+*/spec/** text eol=lf
+claude-code-plugin/tests/spec-fixtures.ts text eol=lf

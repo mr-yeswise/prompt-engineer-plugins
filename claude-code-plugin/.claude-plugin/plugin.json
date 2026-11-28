@@ -1,0 +1,82 @@
+{
+  "name": "prompt-enhancer",
+  "version": "0.4.0",
+  "description": "Rewrites a draft prompt into a clearer one, or fixes grammar only, through any OpenAI-compatible endpoint (Groq, OpenRouter, Ollama, or your own) or Claude. Bring your own endpoint -- there is no default model, base URL or key. Set up with /enhance-setup.",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "provider": {
+      "type": "string",
+      "title": "Rewrite provider",
+      "description": "Which provider rewrites drafts. Each keeps its own settings below. There is no default -- pick one with /enhance-setup.",
+      "required": false
+    },
+    "groqModel": {
+      "type": "string",
+      "title": "Groq model",
+      "description": "Groq model id, e.g. qwen/qwen3.8-27b or openai/gpt-oss-120b. Bring your own -- no default."
+    },
+    "groqApiKey": {
+      "type": "string",
+      "title": "Groq API key",
+      "description": "Secure storage only.",
+      "sensitive": true,
+      "required": false
+    },
+    "openrouterModel": {
+      "type": "string",
+      "title": "OpenRouter model",
+      "description": "OpenRouter model id, e.g. openai/gpt-oss-120b. Bring your own -- no default."
+    },
+    "openrouterApiKey": {
+      "type": "string",
+      "title": "OpenRouter API key",
+      "description": "Secure storage only.",
+      "sensitive": true,
+      "required": false
+    },
+    "ollamaBaseUrl": {
+      "type": "string",
+      "title": "Ollama base URL",
+      "description": "OpenAI-compatible endpoint of your Ollama, usually http://localhost:11434/v1. Bring your own -- no default."
+    },
+    "ollamaModel": {
+      "type": "string",
+      "title": "Ollama model",
+      "description": "A model you have pulled in Ollama."
+    },
+    "ollamaApiKey": {
+      "type": "string",
+      "title": "Ollama API key (optional)",
+      "description": "Only if your Ollama sits behind a key. Secure storage only.",
+      "sensitive": true,
+      "required": false
+    },
+    "customName": {
+      "type": "string",
+      "title": "Custom provider name",
+      "description": "A label for the custom endpoint, e.g. a Hermes provider name."
+    },
+    "customBaseUrl": {
+      "type": "string",
+      "title": "Custom base URL",
+      "description": "OpenAI-compatible base URL ending before /chat/completions. https, or http only for localhost."
+    },
+    "customModel": {
+      "type": "string",
+      "title": "Custom model",
+      "description": "Model id on the custom endpoint."
+    },
+    "customApiKey": {
+      "type": "string",
+      "title": "Custom API key (optional)",
+      "description": "Secure storage only.",
+      "sensitive": true,
+      "required": false
+    },
+    "claudeModel": {
+      "type": "string",
+      "title": "Claude model",
+      "description": "Alias (haiku, sonnet, opus) or full id; runs on this session's own login. Pick one -- no default."
+    }
+  }
+}

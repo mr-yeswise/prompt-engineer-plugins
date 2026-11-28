@@ -1,0 +1,19 @@
+# Python / pytest
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node
+node_modules/
+*.log
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Not part of the plugins repo (grammar-fixer owns the desktop apps; archived as grammar-fixer branch archive/system-wide-app-c6870d1)
+/system-wide-app/
+/legacy/

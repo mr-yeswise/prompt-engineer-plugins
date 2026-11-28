@@ -1,0 +1,18 @@
+{
+  "command": "node",
+  "args": ["server.mjs"],
+  "restart_policy": "always",
+  "display_name": "Prompt Enhancer",
+  "description": "Rewrite a draft prompt (Enhance) or fix grammar only via your configured OpenAI-compatible endpoint (bring your own endpoint and model) in the side pane.",
+  "has_web_ui": true,
+  "ui_config": {
+    "display_name": "Prompt Enhancer",
+    "views": [
+      {
+        "title": "Prompt Enhancer",
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE"
+      }
+    ]
+  }
+}

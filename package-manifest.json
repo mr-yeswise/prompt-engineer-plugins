@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "name": "prompt-enhancer-suite",
+  "display_name": "Prompt Enhancer Cross-IDE Suite",
+  "version": "0.5.0",
+  "description": "Unified cross-IDE plugin bundle and Windows system-wide utility for one-shot prompt enhancement and multilingual grammar correction across Hermes, Claude Code, Antigravity, Codex CLI, and Windows desktop applications.",
+  "license": "MIT",
+  "author": "Fadi (mr-yeswise)",
+  "master_repository_alias": "mr-yeswise/prompt-engineer-plugins",
+  "default_fast_route": null,
+  "surfaces": {
+    "hermes": {
+      "type": "agent-plugin+desktop-esm",
+      "source_dir": "hermes-plugin",
+      "manifest": "hermes-plugin/plugin.yaml",
+      "entrypoints": [
+        "hermes-plugin/prompt_enhancer.py",
+        "hermes-plugin/desktop/plugin.js",
+        "hermes-plugin/spec/contract.json",
+        "hermes-plugin/spec/grammar.md",
+        "hermes-plugin/spec/enhance.md"
+      ],
+      "install_targets": {
+        "windows_python_plugin": "%LOCALAPPDATA%/hermes/plugins/prompt_enhancer",
+        "windows_desktop_plugin": "%LOCALAPPDATA%/hermes/desktop-plugins/prompt-enhancer/plugin.js",
+        "posix_python_plugin": "~/.hermes/plugins/prompt_enhancer",
+        "posix_desktop_plugin": "~/.hermes/desktop-plugins/prompt-enhancer/plugin.js"
+      },
+      "tests": [
+        "uvx pytest tests hermes-plugin/test_prompt_enhancer.py -q",
+        "node --check hermes-plugin/desktop/plugin.js",
+        "node --test tests/desktop-plugin.test.cjs"
+      ]
+    },
+    "claude-code": {
+      "type": "local-mod-tsx",
+      "source_dir": "claude-code-plugin",
+      "manifest": "claude-code-plugin/.claude-plugin/plugin.json",
+      "entrypoints": [
+        "claude-code-plugin/hooks/register.tsx",
+        "claude-code-plugin/hooks/providers.ts",
+        "claude-code-plugin/hooks/wizard.tsx",
+        "claude-code-plugin/cli/setup.mjs"
+      ],
+      "install_targets": {
+        "local_mod_dir": "~/.claude/local-mods/prompt-enhancer"
+      },
+      "tests": [
+        "node --test claude-code-plugin/cli/setup.test.mjs"
+      ]
+    },
+    "antigravity": {
+      "type": "plugin+preinvocation-hook+sidecar-ui",
+      "source_dir": "antigravity-plugin",
+      "manifest": "antigravity-plugin/plugin.json",
+      "entrypoints": [
+        "antigravity-plugin/hooks.json",
+        "antigravity-plugin/scripts/pre_invocation_hook.py",
+        "antigravity-plugin/scripts/enhance.py",
+        "antigravity-plugin/sidecars/enhancer-pane/sidecar.json",
+        "antigravity-plugin/sidecars/enhancer-pane/server.mjs"
+      ],
+      "install_targets": {
+        "plugin_dir": "~/.gemini/config/plugins/prompt-enhancer"
+      },
+      "tests": [
+        "python -m py_compile antigravity-plugin/scripts/enhance.py antigravity-plugin/scripts/pre_invocation_hook.py",
+        "node --check antigravity-plugin/sidecars/enhancer-pane/server.mjs",
+        "python -c \"import json,os,subprocess,sys;[os.environ.pop(k,None) for k in ('PROMPT_ENHANCER_BASE_URL','PROMPT_ENHANCER_MODEL')];p=subprocess.run([sys.executable,'antigravity-plugin/scripts/enhance.py','--test','--json'],capture_output=True,text=True);d=json.loads(p.stdout or '{}');assert p.returncode==1 and 'No endpoint configured' in d.get('error',''),d;print('antigravity fail-closed OK')\""
+      ]
+    },
+    "codex": {
+      "type": "skill+custom-prompts+cli",
+      "source_dir": "codex-plugin",
+      "manifest": "codex-plugin/.codex-plugin/plugin.json",
+      "entrypoints": [
+        "codex-plugin/skills/prompt-enhancer/SKILL.md",
+        "codex-plugin/scripts/enhance.py",
+        "codex-plugin/prompts/enhance.md",
+        "codex-plugin/prompts/grammar.md"
+      ],
+      "install_targets": {
+        "skill_dir": "~/.codex/skills/prompt-enhancer",
+        "prompts_dir": "~/.codex/prompts"
+      },
+      "tests": [
+        "python -m py_compile codex-plugin/scripts/enhance.py",
+        "python -c \"import json,os,subprocess,sys;[os.environ.pop(k,None) for k in ('PROMPT_ENHANCER_BASE_URL','PROMPT_ENHANCER_MODEL')];p=subprocess.run([sys.executable,'codex-plugin/scripts/enhance.py','--test','--json'],capture_output=True,text=True);d=json.loads(p.stdout or '{}');assert p.returncode==1 and 'No endpoint configured' in d.get('error',''),d;print('codex fail-closed OK')\""
+      ]
+    },
+    "system-wide-app": {
+      "type": "dotnet8-wpf-tray-app",
+      "source_dir": "system-wide-app",
+      "manifest": "system-wide-app/src/GrammarFixer/GrammarFixer.csproj",
+      "entrypoints": [
+        "system-wide-app/src/GrammarFixer/App.xaml.cs",
+        "system-wide-app/src/GrammarFixer/Core/LlmEnhancerClient.cs"
+      ],
+      "build": [
+        "dotnet build system-wide-app/src/GrammarFixer/GrammarFixer.csproj -c Release"
+      ]
+    }
+  },
+  "documentation": {
+    "readme": "README.md",
+    "codebase_map": "CODEBASE.md",
+    "wiki_home": "wiki/Home.md"
+  },
+  "sync_tool": "tools/sync_bundle.py"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "prompt-enhancer",
+  "version": "0.4.0",
+  "description": "Two-mode prompt enhancement and grammar correction for Codex CLI via any OpenAI-compatible endpoint (bring your own endpoint and model; no defaults).",
+  "license": "MIT",
+  "skills": [
+    "skills/prompt-enhancer/SKILL.md"
+  ],
+  "prompts": [
+    "prompts/enhance.md",
+    "prompts/grammar.md"
+  ],
+  "scripts": [
+    "scripts/enhance.py"
+  ],
+  "requirements": {
+    "python": ">=3.10",
+    "env": [
+      "GROQ_API_KEY",
+      "PROMPT_ENHANCER_API_KEY",
+      "PROMPT_ENHANCER_BASE_URL",
+      "PROMPT_ENHANCER_MODEL"
+    ]
+  }
+}
