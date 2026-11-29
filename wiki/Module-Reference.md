@@ -1,6 +1,6 @@
 # Module Reference
 
-Complete file and symbol index across all five surfaces and `tools/`.
+Complete file and symbol index across the four adapter surfaces and `tools/`.
 
 ---
 
@@ -8,7 +8,7 @@ Complete file and symbol index across all five surfaces and `tools/`.
 
 | File | Role | Key Symbols / CLI Flags |
 | --- | --- | --- |
-| `package-manifest.json` | Unified 5-surface bundle descriptor (`v0.5.0`) | `surfaces.hermes`, `surfaces.claude-code`, `surfaces.antigravity`, `surfaces.codex`, `surfaces.system-wide-app` |
+| `package-manifest.json` | Unified 5-surface bundle descriptor (`v0.5.0`) | `surfaces.hermes`, `surfaces.claude-code`, `surfaces.antigravity`, `surfaces.codex` (deployed by `tools/sync_bundle.py`) plus `surfaces.system-wide-app` (the separate `mr-yeswise/grammar-fixer` repository; gitignored in this checkout) |
 | `tools/sync_bundle.py` | Multi-IDE parity checker & deployer | `FileMapping`, `build_mappings()`, `check_or_sync()`, `--check`, `--sync`, `--target`, `--json` |
 | `prompts/` (+ `PINNED.json`) | Upstream-pinned prompt spec the adapters copy from | `contract.json`, `enhance.md`, `grammar.md`, SHA-256 pins in `PINNED.json` |
 | `tools/spec_pin.py` | Re-pins the spec from grammar-fixer and verifies every adapter copy | `check`, `check --upstream DIR`, `pin --upstream DIR --ref SHA`, `FILES`, `ADAPTERS`, `PIN` |
@@ -84,7 +84,9 @@ Complete file and symbol index across all five surfaces and `tools/`.
 
 ---
 
-## 6. Windows System-Wide App (`system-wide-app/src/GrammarFixer/`)
+## 6. Windows System-Wide App (separate repository)
+
+The `GrammarFixer` tray app is not part of this checkout — `system-wide-app/` is gitignored here and the sources live in the [`mr-yeswise/grammar-fixer`](https://github.com/mr-yeswise/grammar-fixer) repository. The `surfaces.system-wide-app` entry in `package-manifest.json` describes that app; `tools/sync_bundle.py` does not deploy it. Its layout, for reference:
 
 | Namespace / Folder | Key Classes |
 | --- | --- |

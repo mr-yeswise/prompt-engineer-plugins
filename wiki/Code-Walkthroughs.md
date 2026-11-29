@@ -15,7 +15,7 @@ Entry point: `enhance(draft, *, mode="grammar", model=None, base_url=None, timeo
 3. **Credential Resolution**:
    `load_api_key()` checks `PROMPT_ENHANCER_API_KEY`, then `GROQ_API_KEY` (an accepted alias) in `os.environ`, then parses `%LOCALAPPDATA%\hermes\.env` without printing the value. Remote endpoints refuse to call without a key; loopback URLs (`localhost`, `127.0.0.1`, `[::1]`) may omit the key (e.g., local Ollama).
 4. **Prompt Composition**:
-   `load_spec_prompt(spec, mode)` reads the mode's prompt file (`spec/enhance.md` or `spec/grammar.md`) from the pinned spec, and `_mode_spec(spec, mode)` supplies that mode's `temperature` (`0.2`) and `max_tokens` (`1500`). The reference-preservation rule travels inside the spec prompt, not as an appended constant.
+   `load_spec_prompt(spec, mode)` reads the mode's prompt file (`spec/enhance.md` or `spec/grammar.md`) from the pinned spec, and `_mode_spec(spec, mode)` supplies that mode's `temperature` (`0.1` fix / `0.25` enhance) and `max_tokens` (`4000`), both from the pinned spec. The reference-preservation rule travels inside the spec prompt, not as an appended constant.
 5. **Request, Scrubbing & Cleanup**:
    - `urllib.request.urlopen()` sends `POST {base_url}/chat/completions`.
    - Any `HTTPError` or socket failure passes through `_scrub(msg, api_key)` which replaces every substring matching `api_key` with `[key]` and truncates to 200 chars.

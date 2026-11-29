@@ -71,7 +71,7 @@ Terminal, using the band button:
    `ENHANCE` or `GRAMMAR`, plus `KEEP_REFS`.
 4. If `live.cfg.provider` is not `claude`, `complete` calls
    `chat($, routeOf(cfg), system, draft, stop.signal)`. Otherwise it calls
-   `$.model.complete({ model: cfg.claudeModel, system, prompt: draft, maxTokens: 1500,
+   `$.model.complete({ model: cfg.claudeModel, system, prompt: draft, maxTokens: spec.maxTokens,
    timeoutMs: 45000 }, { signal })`.
 5. The answer is trimmed, and a code fence the model may add is removed with one regex.
    An empty answer becomes an error. The `finally` block sets `phase` back to `idle`.
@@ -252,7 +252,7 @@ it can only call keyless endpoints (`canCall`). The tests cover this path with t
 
 **Change the rewrite system prompts.** Edit `ENHANCE` or `GRAMMAR` in `hooks/register.tsx`.
 `KEEP_REFS` is appended to both. `complete()` builds the system prompt. The max tokens
-(1500 in `complete` and `chat`) and the timeout (45000 for Claude) are also set there and
+(`spec.maxTokens`, `4000` per the pinned spec, with a `4000` fallback in `chat`) and the timeout (45000 for Claude) are also set there and
 in `providers.ts`. The test in `tests/enhance.test.tsx` checks for `/prompt-engineering expert/`,
 so update it when you change that wording. The test's model assertion is separate.
 

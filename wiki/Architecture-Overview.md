@@ -7,7 +7,7 @@ All surfaces in `prompt-enhancer-suite` share four foundational architectural pr
 1. **Pre-Turn Interception (Zero Agent Loop Polluting):**
    Prompt polishing happens *before* or *beside* the primary agent conversation. None of the plugins spawn subagents or consume primary frontier reasoning context unless explicitly configured to do so (e.g., Claude Code's `claude` provider option).
 2. **Stateless Single-Shot Completions:**
-   Every enhancement or grammar call sends a minimal 2-message array (`system` + `user`), `max_tokens` (`1500` in Claude Code / Antigravity / Codex; `6048` in Hermes Desktop), and low temperature (`0.1`–`0.3`) with no tools or history.
+   Every enhancement or grammar call sends a minimal 2-message array (`system` + `user`), `max_tokens` (`4000` for both modes, read from the pinned spec `spec/contract.json` — `1500` remains only as a dead fallback in the two Python CLIs), and low temperature (`0.1` fix / `0.25` enhance, also from the spec) with no tools or history.
 3. **Reference Token & Language Preservation:**
    Prompts sent to coding assistants contain syntax-critical tokens (`@file`, `@path/to/file`, `@folder:`, `/commands`, `#numbers`, URLs, inline backticks). Both `ENHANCE` and `GRAMMAR` append `KEEP_REFS` (or `CHIP_CONSTRAINT` in Hermes Desktop) instructing the model never to rename, translate, or drop these anchors.
 4. **Defense-in-Depth Secret Hygiene:**
@@ -61,4 +61,4 @@ sequenceDiagram
 | **Claude Code** | Terminal owns the prompt box (`$.prompt.read/fill`), whereas Desktop owns its box externally | Dual-mode `AbovePrompt` Ink component: in-place `undo` in terminal vs. 3-state `desk` field (`collapsed` -> `open` -> `result`) on desktop |
 | **Antigravity** | Extension model supports JSON lifecycle hooks (`PreInvocation`) and auxiliary webview panels (`Sidecar`) | Split design: zero-UI automatic grammar fix on `invocationNum == 1` + interactive Sidecar workbench (`server.mjs`) |
 | **Codex CLI** | Supports modular `SKILL.md` directories and Markdown slash prompts (`/prompts:*`) | Reusable zero-dep Python CLI (`enhance.py`) wrapped by `SKILL.md` and `/prompts:enhance` + `/prompts:grammar` |
-| **Windows `GrammarFixer`** | Targets OS-wide text inputs (browsers, Electron, Win32, Office) without IDE APIs | `WH_KEYBOARD_LL` hook -> `CorrectionPipeline` (400 ms debounce + 50-item `LruCache`) -> `LlmEnhancerClient` -> `UiaHelper` |
+

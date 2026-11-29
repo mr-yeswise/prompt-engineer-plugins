@@ -15,7 +15,7 @@ Release history across the Prompt Enhancer bundle (`prompt-enhancer-suite`).
 
 ---
 
-## `[0.4.1]` ? 2026-11-15 ? Hermes `llm.oneshot` Alignment, Settings Page Fix & GrammarFixer Startup
+## `[0.4.1]` — 2026-11-15 — Hermes `llm.oneshot` Alignment & Settings Page Fix
 
 ### Fixed
 - **Hermes Desktop (`hermes-plugin/desktop/plugin.js`)**:
@@ -23,16 +23,13 @@ Release history across the Prompt Enhancer bundle (`prompt-enhancer-suite`).
   - Removed the `res.model` echo assertion (`LlmOneshotResult` returns `{ text }`).
   - Fixed blank/black `SettingsPage` caused by passing children as the 3rd positional arg to `jsx()` instead of `props.children` / `jsxs()`, added dark-theme token classes, and added a live **Model & Provider** selector card.
   - Verified `tools/sync_bundle.py --check` ? `38/38` files in sync (`drifted=0`).
-- **Windows `GrammarFixer` (~/Desktop/Coding Hub/grammar-fixer)**:
-  - Updated stale `HKCU\...\Run\GrammarFixer` startup entry from `Desktop\grammar-fixer\...` to `Desktop\Coding Hub\grammar-fixer\publish\portable\GrammarFixer.exe` and verified running with LanguageTool JDK 17.
-
 ---
 
 ## `[0.4.0]` — 2026-11-15 — Full 4-IDE Bundle, Sidecar Panel, Codex Plugin & Wiki
 
 ### Added
 - **Unified Master Bundle (`package-manifest.json`, `LICENSE`, `README.md`, `tools/sync_bundle.py`)**:
-  - Consolidated **Hermes**, **Claude Code**, **Antigravity**, **Codex CLI**, and **Windows `GrammarFixer`** inside `.`.
+  - Consolidated **Hermes**, **Claude Code**, **Antigravity**, and **Codex CLI** inside `.` (the Windows `GrammarFixer` tray app lives in the separate `mr-yeswise/grammar-fixer` repository; the manifest lists it as a fifth surface).
   - Added `tools/sync_bundle.py` supporting `--check`, `--sync`, `--target`, and `--json` for SHA-256 verification and one-command multi-IDE deployment.
 - **Claude Code Surface (`claude-code-plugin/`, `v0.4.0`)**:
   - Added dual-surface `AbovePrompt` Ink band (in-place box rewrite + `↶ Revert` in Terminal; 3-state `desk` draft/result bar with **Send** / **Copy** / **Edit** / **↶ Original** in Desktop).
@@ -71,4 +68,4 @@ Release history across the Prompt Enhancer bundle (`prompt-enhancer-suite`).
 
 ### Added
 - `hermes-plugin/prompt_enhancer.py` exposing `prompt_enhance(mode, text)` with two modes (`enhance_prompt`, `fix_grammar`) and lazy `resolve_config()` precedence over env vars and `config.yaml`.
-- `system-wide-app/` (.NET 8 WPF `GrammarFixer`): Global low-level keyboard hook (`WH_KEYBOARD_LL`), `CorrectionPipeline` with 400 ms debounce + 50-entry `LruCache`, `UiaHelper` across Win32/Chromium/Electron/Office, `LlmEnhancerClient`, Windows Credential Manager DPAPI storage, `FloatingButton`, `OverlayWindow`, and `CorrectionWindow`.
+- Separately, the .NET 8 WPF `GrammarFixer` tray app (now maintained in the separate `mr-yeswise/grammar-fixer` repository) shipped with: global low-level keyboard hook (`WH_KEYBOARD_LL`), `CorrectionPipeline` with 400 ms debounce + 50-entry `LruCache`, `UiaHelper` across Win32/Chromium/Electron/Office, `LlmEnhancerClient`, Windows Credential Manager DPAPI storage, `FloatingButton`, `OverlayWindow`, and `CorrectionWindow`.

@@ -1,6 +1,6 @@
-# Prompt Enhancements Monorepo (`prompt-enanc`)
+# Prompt Enhancer Cross-IDE Suite (developer architecture map)
 
-Unified master repository for prompt engineering workflows, cross-IDE composer plugins (**Hermes**, **Claude Code**, **Antigravity**, **Codex CLI**), and the Windows system-wide text enhancer (**`GrammarFixer`**).
+Unified master repository for the four cross-IDE prompt-enhancer adapters (**Hermes**, **Claude Code**, **Antigravity**, **Codex CLI**). The manifest also declares a Windows system-wide text enhancer (**`GrammarFixer`**), but that desktop app is maintained in the separate [`mr-yeswise/grammar-fixer`](https://github.com/mr-yeswise/grammar-fixer) repository and is gitignored out of this checkout (see the note below the directory tree).
 
 For end-user setup and quick examples, see [`README.md`](README.md). For deep architectural analysis, module walkthroughs, and contributor guidelines, start at [`wiki/Home.md`](wiki/Home.md).
 
@@ -9,11 +9,11 @@ For end-user setup and quick examples, see [`README.md`](README.md). For deep ar
 ## Directory Architecture
 
 ```text
-prompt-enanc/
+prompt-engineer-plugins/
 ├── README.md                         # Master installation, config & usage documentation
 ├── CODEBASE.md                       # THIS FILE — developer architecture map
 ├── LICENSE                           # MIT License
-├── package-manifest.json             # Unified 5-target bundle manifest (v0.5.0)
+├── package-manifest.json             # Unified 5-surface bundle manifest (v0.5.0)
 ├── prompts/                          # Pinned prompt spec (contract.json, enhance.md, grammar.md, PINNED.json)
 ├── hermes-plugin/                    # Hermes Python plugin + Desktop ESM composer button
 │   ├── plugin.yaml                   # Manifest (name: prompt_enhancer, version: 0.2.0)
@@ -69,10 +69,10 @@ prompt-enanc/
 ├── tools/                            # Bundle sync + pinned-spec drift tooling
 │   ├── sync_bundle.py                # Cross-IDE parity checker (`--check`) and deployer (`--sync`)
 │   └── spec_pin.py                   # Re-pin the spec from upstream and check every copy (`check`)
-├── wiki/                             # 8-page Codebase Wiki (`Home.md` .. `Changelog.md`)
-└── legacy/
-    └── README.md                     # Historical context from the original grammar-fixer project
+└── wiki/                             # 8-page Codebase Wiki (`Home.md` .. `Changelog.md`)
 ```
+
+> **Not in this checkout:** `system-wide-app/` (the .NET 8 WPF `GrammarFixer` tray app) and `legacy/` are listed in `.gitignore` — the desktop apps are maintained in the separate [`mr-yeswise/grammar-fixer`](https://github.com/mr-yeswise/grammar-fixer) repository, not here. The `surfaces.system-wide-app` entry in `package-manifest.json` describes that external app.
 
 ---
 
@@ -115,11 +115,7 @@ System-wide Windows utility built with `.NET 8.0` WPF (`net8.0-windows`, `win-x6
 - **UI**: Caret `FloatingButton`, diff `OverlayWindow`, floating `CorrectionWindow` (`Ctrl+Alt+Shift+G`), `SettingsWindow`, and `TrayIconManager`.
 - **Credentials**: Stored via Windows Credential Manager (`Services/CredentialService.cs`), `settings.json` (`Services/SettingsService.cs`), or `GEMINI_API_KEY` / `OPENAI_API_KEY` environment variables.
 
-Build command:
-
-```powershell
-dotnet build "system-wide-app\src\GrammarFixer\GrammarFixer.csproj" -c Release
-```
+Build and run it from its own repository — the sources are not part of this checkout.
 
 ---
 

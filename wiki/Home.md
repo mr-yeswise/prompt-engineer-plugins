@@ -10,7 +10,7 @@ Prompt Enhancer provides fast, stateless prompt rewriting (`enhance`) and multil
 
 ```mermaid
 flowchart TB
-    subgraph Master["Master Repository (Desktop/Coding Hub/prompt-enanc)"]
+    subgraph Master["Master Repository (mr-yeswise/prompt-engineer-plugins)"]
         Manifest["package-manifest.json + LICENSE"]
         Sync["tools/sync_bundle.py (--check / --sync)"]
     end
@@ -60,7 +60,7 @@ flowchart TB
 
 ## Quick Orientation
 
-- **Master Repo Alias:** `coding-hub/prompt-enhancer-plugin` (`.`)
+- **Master Repo:** [`mr-yeswise/prompt-engineer-plugins`](https://github.com/mr-yeswise/prompt-engineer-plugins) (`.`); the manifest field `master_repository_alias` is the same name
 - **Endpoint & Model:** none shipped — each adapter reads your base URL and model id (`PROMPT_ENHANCER_BASE_URL` / `PROMPT_ENHANCER_MODEL`, or its own config) and fails closed until both are set
 - **Primary Commands:**
   - Parity check: `python tools/sync_bundle.py --check`

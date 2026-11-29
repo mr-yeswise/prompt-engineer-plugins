@@ -16,7 +16,6 @@ Complete testing matrix covering offline suites, live provider smoke checks, bun
 | **Antigravity Sidecar Syntax** | JavaScript ESM syntax validation | No | `node --check antigravity-plugin/sidecars/enhancer-pane/server.mjs` |
 | **Antigravity & Codex Live Test** | End-to-end chat-completion grammar round-trip against your configured endpoint | Yes (endpoint + key) | `python antigravity-plugin/scripts/enhance.py --test --json` & `python codex-plugin/scripts/enhance.py --test --json` (unset endpoint fails closed with `No endpoint configured`) |
 | **Pinned Spec Drift** | `prompts/` + every `<adapter>/spec/` copy vs `prompts/PINNED.json` (CI: `.github/workflows/spec-drift.yml`) | No | `python tools/spec_pin.py check` |
-| **GrammarFixer Build** | `.NET 8` WPF compilation | No | `dotnet build system-wide-app/src/GrammarFixer/GrammarFixer.csproj -c Release` |
 
 ---
 
@@ -54,7 +53,5 @@ Complete testing matrix covering offline suites, live provider smoke checks, bun
 3. Verify warning detection by mocking or prompting with an `@file` reference and checking `warnings` handling in `--json` mode.
 4. Test `/prompts:grammar` and `/prompts:enhance` inside an interactive Codex CLI session.
 
-### System-Wide `GrammarFixer`
-1. Build with `dotnet build system-wide-app/src/GrammarFixer/GrammarFixer.csproj -c Release` (0 errors).
-2. Test `Ctrl+Alt+G` on selected text in Notepad, then verify `Ctrl+Alt+Shift+G` opens `CorrectionWindow`.
-3. Inspect `%LOCALAPPDATA%\GrammarFixer\logs\grammerfixer_*.log` on troubleshooting.
+### System-Wide `GrammarFixer` (separate repository)
+The `GrammarFixer` tray app is not part of this checkout (`system-wide-app/` is gitignored). Build and verify it in the [`mr-yeswise/grammar-fixer`](https://github.com/mr-yeswise/grammar-fixer) repository instead: `dotnet build system-wide-app/src/GrammarFixer/GrammarFixer.csproj -c Release` there, then test its tray shortcuts on selected text and inspect `%LOCALAPPDATA%\GrammarFixer\logs\` on troubleshooting.

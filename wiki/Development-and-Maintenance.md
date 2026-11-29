@@ -62,7 +62,7 @@ python tools/sync_bundle.py --check
 Prompts are data, not code: they live in the pinned spec (`prompts/`, copied to `<adapter>/spec/`).
 
 - **Hermes:** edit nothing in code — `enhance.md` / `grammar.md` / `contract.json` in `hermes-plugin/spec/` drive it (system prompt, per-mode temperature/max_tokens, `preserve_tokens`, `output_cleanup`, `drift_check`). `CHIP_CONSTRAINT` stays a JS constant in `hermes-plugin/desktop/plugin.js` because it guards composer chips, not model behaviour.
-- **Upstream-first workflow:** prompts originate in `grammar-fixer`. Change them there, then `python tools/spec_pin.py pin --upstream <grammar-fixer-checkout> --ref <sha>` to refresh `prompts/` + every `<adapter>/spec/` and `PINNED.json`; `python tools/spec_pin.py check` (CI: `.github/workflows/spec-drift.yml`) proves no copy drifted. Never hand-edit one adapter's `spec/`.
+- **Upstream-first workflow:** prompts originate in the separate `mr-yeswise/grammar-fixer` repository. Change them there, then `python tools/spec_pin.py pin --upstream <path-to-a-grammar-fixer-checkout> --ref <sha>` to refresh `prompts/` + every `<adapter>/spec/` and `PINNED.json`; `python tools/spec_pin.py check` (CI: `.github/workflows/spec-drift.yml`) proves no copy drifted. Never hand-edit one adapter's `spec/`.
 - **Other surfaces** still hold their prompts in code:
   - `claude-code-plugin/hooks/register.tsx`
   - `antigravity-plugin/scripts/enhance.py`
