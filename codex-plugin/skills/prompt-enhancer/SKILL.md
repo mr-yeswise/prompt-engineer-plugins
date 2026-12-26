@@ -10,7 +10,7 @@ Two-mode prompt refinement skill for Codex CLI. Uses `scripts/enhance.py` to rew
 ## Capabilities
 
 - **`grammar` mode**: Fixes spelling, grammar, punctuation, and capitalization while preserving the original language, tone, formatting, code blocks, URLs, and `@file` / `/command` reference tokens.
-- **`enhance` mode**: Transforms rough notes or dictated instructions into a concise (<= 1,200 char), well-structured coding prompt while keeping core intent and reference tokens intact.
+- **`enhance` mode**: Transforms rough notes or dictated instructions into a short, well-structured prompt while keeping core intent, every detail and reference tokens intact.
 - **Zero-dependency CLI**: Uses Python 3 standard library (`urllib.request`, `json`, `argparse`) — no third-party `pip install` needed.
 
 ## Skill Paths

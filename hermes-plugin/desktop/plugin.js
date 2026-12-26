@@ -70,7 +70,7 @@ const PY_PLUGIN_ID = 'prompt_enhancer'
 const PY_RPC = (name) => `plugin.${PY_PLUGIN_ID}.${name}`
 // The one spec version this desktop build understands. Prompt text is NEVER copied into this
 // bundle: `plugin.prompt_enhancer.spec` returns it from hermes-plugin/spec/.
-const SUPPORTED_SPEC_VERSION = '1.0.0'
+const SUPPORTED_SPEC_VERSION = '1.1.0'
 const SPEC_TIMEOUT_MS = 15_000
 const SET_ROUTE_TIMEOUT_MS = 10_000
 

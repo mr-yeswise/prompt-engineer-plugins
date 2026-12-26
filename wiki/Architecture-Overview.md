@@ -21,7 +21,7 @@ All surfaces in `prompt-enhancer-suite` share four foundational architectural pr
 
 | Mode | Purpose | Length Target | Language Rule | Post-Processing |
 | --- | --- | --- | --- | --- |
-| **`enhance` / `enhance_prompt`** | Clarify intent, structure steps, fix speech-input/homophone slips, make expected output explicit | `<= 1,200` chars | Mirror input language exactly (EN/DE/AR/ZH/mixed) | Strip `<think>...</think>`, unwrap outer code fences, strip wrapping quotes |
+| **`enhance` / `enhance_prompt`** | Clarify intent, structure steps, fix speech-input/homophone slips, make expected output explicit | As short as the task allows, every detail kept | Mirror input language exactly (EN/DE/AR/ZH/mixed) | Strip `<think>...</think>`, unwrap outer code fences, strip wrapping quotes |
 | **`grammar` / `fix_grammar`** | Fix spelling, grammar, punctuation, and capitalization only; never rephrase or expand | Unchanged length | Preserve original wording, tone, and formatting | Strip `<think>...</think>` and outer code fences; in Antigravity hook, suppress no-op whitespace diffs |
 
 Max draft guards before network I/O:

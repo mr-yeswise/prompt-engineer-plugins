@@ -18,7 +18,7 @@ Complete file and symbol index across the four adapter surfaces and `tools/`.
 ## 2. Hermes Plugin (`hermes-plugin/`)
 
 ### Python Agent Plugin (`hermes-plugin/prompt_enhancer.py`)
-- **Pinned spec:** `SPEC_DIR` (`spec/`), `SUPPORTED_SPEC_VERSION = "1.0.0"`, `load_spec()`, `Spec`, `ModeSpec`, `SpecError`, `spec_payload()`. Prompts, per-mode `temperature`/`max_tokens`, `preserve_tokens`, `output_cleanup` and `drift_check` all come from `spec/contract.json` — no prompt strings in the module.
+- **Pinned spec:** `SPEC_DIR` (`spec/`), `SUPPORTED_SPEC_VERSION = "1.1.0"`, `load_spec()`, `Spec`, `ModeSpec`, `SpecError`, `spec_payload()`. Prompts, per-mode `temperature`/`max_tokens`, `preserve_tokens`, `output_cleanup` and `drift_check` all come from `spec/contract.json` — no prompt strings in the module.
 - **Types & Errors:**
   - `PromptEnhancerError(RuntimeError)`: Guaranteed secret-free error type.
   - `LLMConfig`, `Endpoint`, `Completion`, `DriftResult`, `EnhancementResult`: Frozen dataclasses.

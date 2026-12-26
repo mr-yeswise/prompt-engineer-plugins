@@ -1,10 +1,10 @@
 {
   "source_repo": "mr-yeswise/grammar-fixer",
-  "source_ref": "3d9663bc3fa2decba0633f6745a4a931cf84c589",
-  "spec_version": "1.0.0",
+  "source_ref": "cbb6baa409738c5fd9640831aef991b9731df0fd",
+  "spec_version": "1.1.0",
   "sha256": {
-    "grammar.md": "8530dbfa3254f6f9b89d82110c0249d0b0c97b3080059f17b5f9f528768a4a3f",
-    "enhance.md": "1fdd4d6b5343cbd013bccc4c4f9f87022fafc4d1800deb554e9e29f9fed2fd38",
-    "contract.json": "f9b1931ead8a552f87c455ca5fe9a11df0226cfd5c20b99495b5f6f1c334341d"
+    "grammar.md": "1d3bc445376fec259a3424be75598d603f5e3754c3b05a97fc176764fa80f6e4",
+    "enhance.md": "a05e1ff15ee13ce292cfa2eecf215d2df4abc800ac41f42636a9dedca70dd709",
+    "contract.json": "7a3b03cdff1432065fbac9da62111ffe19cc2f24b44fdeeefbba9cf59e78c0a2"
   }
 }
