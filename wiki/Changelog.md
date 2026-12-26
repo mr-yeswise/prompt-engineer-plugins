@@ -4,6 +4,14 @@ Release history across the Prompt Enhancer bundle (`prompt-enhancer-suite`).
 
 ---
 
+## `[Unreleased]`
+
+### Changed
+- **Prompt spec v1.1.0**, re-pinned from `grammar-fixer`. `grammar` changes only what is wrong, keeps the tone and returns correct text unchanged. `enhance` is no longer limited to coding prompts, keeps every requirement, name, number and example instead of aiming for 1200 characters, and keeps a method the user asked for. Both correct y and z swapped by switching between German and English keyboards.
+- The Hermes adapter accepts spec `1.1.0` only. Update the plugin and its `spec/` folder together.
+
+---
+
 ## `[0.5.0]` — 2026-11-28 — Public Release: BYO Endpoint, Patch-Free Hermes Adapter, Pinned Spec
 
 ### Added

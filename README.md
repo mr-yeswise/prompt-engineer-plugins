@@ -12,9 +12,9 @@ Every adapter is **bring-your-own-endpoint**: you point it at any OpenAI-compati
 
 ## Features
 
-- **Two modes, one shared contract.** `enhance` rewrites terse or messy notes into a concise (target ≤ 1,200 chars), structured engineering prompt without altering intent, answering the request, or inventing requirements. `grammar` fixes spelling, grammar, punctuation, and capitalization **only** — never rephrasing, expanding, or reformatting. Both preserve the input language (English, German, Arabic, mixed).
+- **Two modes, one shared contract.** `enhance` rewrites terse or messy notes into a short, structured prompt that keeps every requirement, name, number and example, without altering intent, answering the request, or inventing requirements. `grammar` fixes spelling, grammar, punctuation, and capitalization **only** — never rephrasing, expanding, or reformatting. Both preserve the input language (English, German, Arabic, mixed).
 - **Reference tokens stay verbatim.** Every request instructs the model to keep `@file`, `@path/to/file`, `@folder:`, `/commands`, `#numbers`, URLs, and backticked identifiers intact; the Python CLIs add post-response drift detection and warn if a reference was dropped.
-- **Four adapters, one pinned spec.** All adapters load the same pinned prompt spec (`contract.json`, `enhance.md`, `grammar.md`, `spec_version` 1.0.0); CI (`.github/workflows/spec-drift.yml`) fails when any copy drifts, and a `spec_version` mismatch fails closed.
+- **Four adapters, one pinned spec.** All adapters load the same pinned prompt spec (`contract.json`, `enhance.md`, `grammar.md`, `spec_version` 1.1.0); CI (`.github/workflows/spec-drift.yml`) fails when any copy drifts, and a `spec_version` mismatch fails closed.
 - **Patch-free Hermes adapter.** The Hermes plugin uses public Hermes APIs only — no core patch, so `hermes update` cannot break it.
 - **Zero main-quota routing.** Every call is a stateless one-shot completion (system + user, no tools, no history) against your configured fast model.
 - **Secure by default.** Plain `http://` is rejected for remote hosts (loopback only); keys are scrubbed from errors (`[key]` / `[redacted]`); Claude Code keys go to secure storage, never to shared plugin state.

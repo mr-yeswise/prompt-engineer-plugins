@@ -46,7 +46,7 @@ class SpecTests(unittest.TestCase):
     def test_modes_and_limits_come_from_the_pinned_contract(self):
         spec = plugin.SPEC
         self.assertIsNotNone(spec)
-        self.assertEqual(spec.version, "1.0.0")
+        self.assertEqual(spec.version, "1.1.0")
         self.assertEqual(set(spec.modes), {"fix", "enhance"})
         self.assertEqual(spec.modes["fix"].temperature, 0.1)
         self.assertEqual(spec.modes["enhance"].temperature, 0.25)
@@ -122,7 +122,7 @@ class SpecTests(unittest.TestCase):
     def test_spec_payload_is_json_encodable_and_carries_the_prompts(self):
         payload = plugin.spec_payload()
         json.dumps(payload)
-        self.assertEqual(payload["spec_version"], "1.0.0")
+        self.assertEqual(payload["spec_version"], "1.1.0")
         self.assertEqual(payload["modes"]["enhance"]["temperature"], 0.25)
         self.assertEqual(payload["modes"]["fix"]["max_tokens"], 4000)
         self.assertTrue(payload["modes"]["fix"]["prompt"].startswith("Fix grammar"))
@@ -313,7 +313,7 @@ class RouteTests(unittest.TestCase):
         )
         self.assertTrue(response["ok"])
         self.assertEqual(response["echo"], {"provider": "groq", "model": "qwen/qwen3.8-27b"})
-        self.assertEqual(response["spec_version"], "1.0.0")
+        self.assertEqual(response["spec_version"], "1.1.0")
         self.assertEqual(response["scope"], "process")
         self.assertEqual(plugin.get_route("s-1")["model"], "qwen/qwen3.8-27b")
         self.assertIsNone(plugin.get_route("s-2"))
@@ -409,7 +409,7 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(kwargs["provider"], "groq")
         self.assertEqual(kwargs["model"], "qwen/qwen3.8-27b")
         self.assertEqual(kwargs["base_url"], "https://api.groq.com/openai/v1")
-        self.assertEqual(result.spec_version, "1.0.0")
+        self.assertEqual(result.spec_version, "1.1.0")
 
 
 class CompleteTests(unittest.TestCase):
@@ -531,7 +531,7 @@ class RpcTests(unittest.TestCase):
 
     def test_spec_rpc_returns_the_pinned_prompts(self):
         payload = plugin.rpc_spec({}, session_id=None)
-        self.assertEqual(payload["spec_version"], "1.0.0")
+        self.assertEqual(payload["spec_version"], "1.1.0")
         self.assertIn("Fix grammar", payload["modes"]["fix"]["prompt"])
         self.assertEqual(payload["user_wrapper"], {"prefix": "<text>", "suffix": "</text>"})
 
@@ -555,7 +555,7 @@ class RpcTests(unittest.TestCase):
         self.assertEqual(response["text"], "Enhanced prompt.")
         self.assertEqual(response["echo"], {"provider": "groq", "model": "qwen/qwen3.8-27b"})
         self.assertEqual(response["mode"], "enhance")
-        self.assertEqual(response["spec_version"], "1.0.0")
+        self.assertEqual(response["spec_version"], "1.1.0")
         json.dumps(response)
 
 

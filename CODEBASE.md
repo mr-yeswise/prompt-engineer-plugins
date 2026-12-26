@@ -103,7 +103,7 @@ The Hermes adapter is **patch-free**: it needs no changes to a Hermes checkout a
 
 The desktop half sends `llm.oneshot` with `task: 'prompt_enhancement'` when no picker selection exists (the durable `auxiliary.prompt_enhancement` route in `config.yaml`), and calls `plugin.prompt_enhancer.enhance_route` when one does. Endpoints are bring-your-own: `PROMPT_ENHANCER_*` env, then `auxiliary.prompt_enhancement`; there is no default endpoint and no ambient `OPENAI_*`/`GEMINI_*` fallback.
 
-Prompts and limits are **not** in the code: every adapter ships a copy of the same pinned spec (`prompts/` here, `<adapter>/spec/` after install — `contract.json`, `enhance.md`, `grammar.md`) and the desktop half reads it over the `spec` RPC. `python tools/spec_pin.py check` (CI: `.github/workflows/spec-drift.yml`) fails when a copy drifts; `python tools/spec_pin.py pin --upstream <grammar-fixer> --ref <sha>` re-pins all of them from the upstream source of truth. A `spec_version` other than `1.0.0` fails closed instead of guessing.
+Prompts and limits are **not** in the code: every adapter ships a copy of the same pinned spec (`prompts/` here, `<adapter>/spec/` after install — `contract.json`, `enhance.md`, `grammar.md`) and the desktop half reads it over the `spec` RPC. `python tools/spec_pin.py check` (CI: `.github/workflows/spec-drift.yml`) fails when a copy drifts; `python tools/spec_pin.py pin --upstream <grammar-fixer> --ref <sha>` re-pins all of them from the upstream source of truth. A `spec_version` other than `1.1.0` fails closed instead of guessing.
 
 ---
 

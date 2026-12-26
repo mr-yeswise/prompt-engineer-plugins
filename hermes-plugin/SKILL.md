@@ -9,7 +9,7 @@ There is **no core patch**: the plugin uses only public Hermes APIs (`register_t
 
 ## Prompts and limits
 
-Prompts, per-mode temperatures (0.1 fix / 0.25 enhance), `max_tokens` (4000), `preserve_tokens`, `output_cleanup` and `drift_check` are read from the pinned copy of the prompt spec shipped in `spec/` (`contract.json`, `grammar.md`, `enhance.md`). Nothing is hard-coded in `prompt_enhancer.py` or `desktop/plugin.js`: the desktop half fetches the same file over `plugin.prompt_enhancer.spec`. A `spec_version` other than `1.0.0` fails closed instead of guessing.
+Prompts, per-mode temperatures (0.1 fix / 0.25 enhance), `max_tokens` (4000), `preserve_tokens`, `output_cleanup` and `drift_check` are read from the pinned copy of the prompt spec shipped in `spec/` (`contract.json`, `grammar.md`, `enhance.md`). Nothing is hard-coded in `prompt_enhancer.py` or `desktop/plugin.js`: the desktop half fetches the same file over `plugin.prompt_enhancer.spec`. A `spec_version` other than `1.1.0` fails closed instead of guessing.
 
 A `fix` result below the contract's similarity floor (0.45) is **refused** — the model rewrote the text instead of correcting it — and dropped references (`@file`, `$skill`, `/command`, `#12`, URLs, backticks) are reported as warnings.
 

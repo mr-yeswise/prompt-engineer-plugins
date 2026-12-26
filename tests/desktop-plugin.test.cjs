@@ -16,7 +16,7 @@ const ALLOWED_PROMPT_MODELS = [
 // What the Python half answers for `plugin.prompt_enhancer.spec` (shape only — the real text comes
 // from hermes-plugin/spec/ at runtime, which is why this bundle never contains a prompt).
 const SPEC = {
-  spec_version: '1.0.0',
+  spec_version: '1.1.0',
   modes: {
     fix: { prompt: 'FIX-SPEC-PROMPT', prompt_file: 'grammar.md', temperature: 0.1, max_tokens: 4000 },
     enhance: { prompt: 'ENHANCE-SPEC-PROMPT', prompt_file: 'enhance.md', temperature: 0.25, max_tokens: 4000 },
@@ -267,7 +267,7 @@ test('an explicit route goes through enhance_route and the echo is verified', as
       mode: 'enhance',
       provider: 'groq',
       model: 'qwen/qwen3.8-27b',
-      spec_version: '1.0.0',
+      spec_version: '1.1.0',
       echo: { provider: 'groq', model: 'qwen/qwen3.8-27b' },
     },
   })
@@ -297,7 +297,7 @@ test('a substituted route is an error, never a silent success', async () => {
       text: 'Enhanced prompt.',
       provider: 'openai',
       model: 'openai/gpt-oss-20b',
-      spec_version: '1.0.0',
+      spec_version: '1.1.0',
       echo: { provider: 'openai', model: 'openai/gpt-oss-20b' },
     },
   })

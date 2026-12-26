@@ -42,7 +42,7 @@ class RecordingLlm:
 
 def test_plugin_loads_the_pinned_spec_at_import():
     assert plugin.SPEC is not None
-    assert plugin.SPEC.version == "1.0.0"
+    assert plugin.SPEC.version == "1.1.0"
     assert plugin.SPEC.modes["fix"].temperature == 0.1
     assert plugin.SPEC.modes["enhance"].temperature == 0.25
     assert plugin.SPEC.modes["enhance"].max_tokens == 4000
@@ -264,7 +264,7 @@ def test_route_table_is_process_scoped_and_session_aware():
         assert response["ok"] is True
         assert response["echo"] == {"provider": "groq", "model": "allam-2-7b"}
         assert response["scope"] == "process"
-        assert response["spec_version"] == "1.0.0"
+        assert response["spec_version"] == "1.1.0"
         assert plugin.get_route("s-1") == {"provider": "groq", "model": "allam-2-7b"}
         assert plugin.get_route("s-2") is None
         plugin.rpc_set_route({"provider": "groq", "model": "openai/gpt-oss-20b"}, session_id=None)
@@ -379,7 +379,7 @@ def test_enhance_route_rpc_falls_back_to_the_remembered_route(monkeypatch):
         response = plugin.rpc_enhance_route({"input": "rough draft", "mode": "enhance"}, session_id="s-1")
         assert response["text"] == "Rewritten prompt."
         assert response["echo"] == {"provider": "groq", "model": "qwen/qwen3.8-27b"}
-        assert response["spec_version"] == "1.0.0"
+        assert response["spec_version"] == "1.1.0"
         assert llm.calls[0]["provider"] == "groq"
     finally:
         plugin.clear_routes()

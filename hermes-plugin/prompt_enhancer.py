@@ -42,7 +42,7 @@ logger = logging.getLogger("hermes_cli.plugins.prompt_enhancer")
 #: Pinned copy of the prompt spec (grammar-fixer `prompts/`), shipped with the plugin.
 SPEC_DIR = Path(__file__).resolve().parent / "spec"
 #: The one contract version this module implements; a newer/older spec fails closed.
-SUPPORTED_SPEC_VERSION = "1.0.0"
+SUPPORTED_SPEC_VERSION = "1.1.0"
 #: Auxiliary task block this plugin owns (`auxiliary.prompt_enhancement`).
 AUX_TASK = "prompt_enhancement"
 #: Must equal ``name:`` in plugin.yaml — it is the ``plugin.<id>.<rpc>`` namespace.
